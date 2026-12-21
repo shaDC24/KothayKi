@@ -1,0 +1,16 @@
+.deps/
+__pycache__/
+*.sqlite3*
+*.py[cod]
+.venv/
+.pytest_cache/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local EATL entry and supplied submission template
+/Kothay-Ki-Idea-Proposal.docx
+/Kothay-Ki-Idea-Proposal.pdf
+/idea-contest-submission-format.docx
