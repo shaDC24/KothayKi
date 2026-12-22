@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Kothay Ki | Campus guide</title>
+    <link rel="icon" href="assets/icon.svg" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <nav class="wrap">
+        <div class="brand">
+          <img src="assets/icon.svg" width="42" alt="" />
+          <div>
+            Kothay Ki
+            <span class="campus">Demo campus</span>
+          </div>
+        </div>
+        <div class="location">
+          <a class="switch" href="buet.html">BUET guide</a>
+          <label for="origin">Starting point</label>
+          <select id="origin" aria-label="Starting point"></select>
+        </div>
+      </nav>
+    </header>
+    <div class="wrap">
+      <section class="hero">
+        <img class="art" src="assets/campus-art.svg" alt="" />
+        <h1>What do you need to do?</h1>
+        <form id="search">
+          <svg
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            stroke="#4d776a"
+            fill="none"
+            stroke-width="2.1"
+            aria-hidden="true"
+          >
+            <circle cx="10" cy="10" r="7" />
+            <path d="m15 15 6 6" />
+          </svg>
+          <input
+            maxlength="180"
+            id="query"
+            aria-label="Search services"
+            placeholder="How do I collect my certificate?"
+            autocomplete="off"
+          />
+          <button id="mic" type="button" aria-label="Voice search" title="Voice search" hidden>
+            <svg
+              width="19"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <rect x="9" y="2" width="6" height="13" rx="3" />
+              <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v4" />
+            </svg>
+          </button>
+          <button class="primary">Search</button>
+        </form>
+        <div id="options" aria-label="Available services"></div>
+        <p role="status" id="message"></p>
+      </section>
+      <div id="notice" role="status" hidden></div>
+      <div id="connection" role="status" hidden></div>
+      <main>
+        <section class="card" aria-label="Service steps">
+          <div class="row">
+            <h2 id="title"></h2>
+            <span class="tag" id="count"></span>
+          </div>
+          <p id="docs" class="small"></p>
+          <div id="custom"></div>
+          <div id="steps"></div>
+          <div class="actions">
+            <button id="reset">Start over</button>
+            <button class="primary" id="next">Complete step</button>
+          </div>
+        </section>
+        <section class="card" aria-label="Directions">
+          <div class="row">
+            <h2>Your route</h2>
+            <span class="tag">Admin building · Ground floor</span>
+          </div>
+          <svg id="plan" viewBox="0 0 540 300" role="img" aria-labelledby="description"></svg>
+          <div class="key">
+            <span>Start</span>
+            <span>Destination</span>
+          </div>
+          <p class="small" id="previewLabel" hidden></p>
+          <p id="direction" aria-live="polite"></p>
+          <div class="actions">
+            <button id="speak" hidden>Listen</button>
+            <button id="back" hidden>Back to current step</button>
+          </div>
+          <div class="small" id="speechStatus" role="status"></div>
+        </section>
+      </main>
+      <footer class="row">
+        <p class="small">Demo campus. Rooms, hours and procedures are fictional.</p>
+        <div class="links">
+          <a href="qr.html" id="qrLink" hidden>Room QR codes</a>
+          <a href="admin.html" id="adminLink" hidden>Admin</a>
+          <button type="button" id="move" hidden>Simulate an office move</button>
+        </div>
+      </footer>
+    </div>
+    <script src="js/campus.js"></script>
+    <script src="js/voice.js"></script>
+    <script src="js/guide.js"></script>
+  </body>
+</html>

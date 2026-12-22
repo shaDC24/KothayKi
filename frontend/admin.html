@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Campus administration | Kothay Ki</title>
+    <link rel="icon" href="assets/icon.svg" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <nav class="wrap">
+        <a href="/" class="brand">Kothay Ki</a>
+        <div class="links">
+          <a href="/qr.html">Room QR codes</a>
+          <a href="/">Back to guide</a>
+        </div>
+      </nav>
+    </header>
+    <div class="wrap manage">
+      <div class="row">
+        <h1>Campus administration</h1>
+        <span class="tag">Demo campus</span>
+      </div>
+      <p class="small">
+        Local access only. Approved changes appear in the guide within 15 seconds.
+      </p>
+      <div id="status" role="status" hidden></div>
+      <main>
+        <section class="card">
+          <h2>Room swap notice</h2>
+          <p class="small">
+            Two offices can temporarily swap rooms. Verify both assignments before publishing.
+          </p>
+          <div class="row">
+            <label for="source">Notice text</label>
+            <button id="example">Load example</button>
+          </div>
+          <textarea
+            rows="4"
+            maxlength="8000"
+            id="source"
+            placeholder="Paste a notice or upload a document."
+          ></textarea>
+          <label for="file">Searchable PDF or TXT · First 3 pages · Up to 2 MB</label>
+          <input type="file" id="file" accept=".pdf,.txt" />
+          <button id="preview">Find rooms and dates</button>
+          <p class="small" role="status" id="hint"></p>
+          <form id="approve">
+            <div class="pair">
+              <label>
+                First office
+                <select required id="a"></select>
+              </label>
+              <label>
+                Second office
+                <select required id="b"></select>
+              </label>
+              <label>
+                Start date
+                <input type="date" required id="start" />
+              </label>
+              <label>
+                End date (inclusive)
+                <input type="date" required id="end" />
+              </label>
+            </div>
+            <p class="small" id="summary"></p>
+            <label class="confirm">
+              <input type="checkbox" required id="confirmed" />
+              I checked both rooms and dates against the notice.
+            </label>
+            <button class="primary" id="publish">Approve and publish</button>
+          </form>
+        </section>
+        <div>
+          <section class="card">
+            <h2>Approved notices</h2>
+            <p class="small">
+              Offices return to their original rooms after the end date in Dhaka time.
+            </p>
+            <div id="history"></div>
+          </section>
+          <section class="card">
+            <h2>Required documents</h2>
+            <form id="edit">
+              <label>
+                Service
+                <select id="service"></select>
+              </label>
+              <label>
+                What to bring
+                <textarea id="docs" rows="3" required maxlength="240"></textarea>
+              </label>
+              <div class="actions">
+                <button class="primary">Save</button>
+                <button id="restore" type="button">Restore defaults</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </main>
+      <footer class="small">
+        This demo uses fictional data. Keep personal and confidential documents private.
+      </footer>
+    </div>
+    <script src="js/campus.js"></script>
+    <script src="js/admin.js"></script>
+  </body>
+</html>

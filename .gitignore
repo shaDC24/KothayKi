@@ -10,7 +10,6 @@ __pycache__/
 *.pem
 *.key
 
-# Local EATL entry and supplied submission template
-/Kothay-Ki-Idea-Proposal.docx
-/Kothay-Ki-Idea-Proposal.pdf
-/idea-contest-submission-format.docx
+# Temporary files created by Word and LibreOffice
+~$*
+.~lock.*#

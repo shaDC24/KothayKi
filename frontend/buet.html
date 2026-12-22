@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BUET service guide | Kothay Ki</title>
+    <link rel="icon" href="assets/icon.svg" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="buet">
+    <header>
+      <nav class="wrap">
+        <div class="brand">
+          <img src="assets/icon.svg" width="40" alt="" />
+          <div>
+            Kothay Ki
+            <span class="campus">BUET · Independent guide</span>
+          </div>
+        </div>
+        <a href="index.html" class="switch">Demo map</a>
+      </nav>
+    </header>
+    <div class="wrap">
+      <section class="hero">
+        <img class="art" src="assets/campus-art.svg" alt="" />
+        <h1>BUET academic services</h1>
+        <form id="search">
+          <svg
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            stroke="#4d776a"
+            fill="none"
+            stroke-width="2.1"
+            aria-hidden="true"
+          >
+            <circle cx="10" cy="10" r="7" />
+            <path d="m15 15 6 6" />
+          </svg>
+          <input
+            maxlength="180"
+            id="query"
+            aria-label="Search services"
+            placeholder="Where do I collect a PG transcript?"
+            autocomplete="off"
+          />
+          <button id="mic" type="button" aria-label="Voice search" title="Voice search" hidden>
+            <svg
+              width="19"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <rect x="9" y="2" width="6" height="13" rx="3" />
+              <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v4" />
+            </svg>
+          </button>
+          <button class="primary">Search</button>
+        </form>
+        <div id="options" aria-label="Available services"></div>
+        <p role="status" id="message"></p>
+      </section>
+      <div class="row program">
+        <div class="location">
+          <label for="program">Your program</label>
+          <select id="program" aria-label="Your program">
+            <option value="ug">Undergraduate (UG)</option>
+            <option value="pg">Postgraduate (PG)</option>
+          </select>
+        </div>
+        <span class="small">Source snapshot · 22 December 2026</span>
+      </div>
+      <main id="results">
+        <section class="card">
+          <div class="row">
+            <h2 id="title"></h2>
+            <span id="degree" class="tag"></span>
+          </div>
+          <label for="stage" id="stageLabel" hidden>
+            Convocation
+            <select id="stage">
+              <option value="after">After convocation</option>
+              <option value="before">Urgent request before convocation</option>
+            </select>
+          </label>
+          <div id="instructions"></div>
+          <a
+            id="biis"
+            class="primary"
+            href="https://biis.buet.ac.bd/BIIS_WEB/Home.do"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open BIIS ↗
+          </a>
+          <div id="packing">
+            <h3>Collection checklist</h3>
+            <div id="items"></div>
+            <p class="small" id="progress" role="status"></p>
+          </div>
+        </section>
+        <section class="card">
+          <div id="destination" aria-live="polite">
+            <p class="small" id="roomLabel">Collection room</p>
+            <h2 id="room"></h2>
+            <p>Controller of Examinations Building, BUET</p>
+            <p class="slot" id="hours"></p>
+            <p class="small" id="help"></p>
+          </div>
+          <div class="actions">
+            <a href="mailto:controller@exam.buet.ac.bd">Email the examination office</a>
+            <button type="button" id="speak" hidden>Listen</button>
+          </div>
+          <div id="speechStatus" role="status" class="small"></div>
+          <h3>Official BUET guidance</h3>
+          <div id="references"></div>
+        </section>
+      </main>
+      <footer class="small">
+        Independent guide with a static snapshot of BUET information. Before visiting, check the
+        <a href="https://coe.buet.ac.bd/notices.html">latest notices</a>
+        . This guide does not collect identity documents.
+      </footer>
+    </div>
+    <script src="js/voice.js"></script>
+    <script src="js/buet.js"></script>
+  </body>
+</html>
